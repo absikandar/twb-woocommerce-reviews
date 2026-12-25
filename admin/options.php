@@ -31,7 +31,7 @@ add_filter( 'removable_query_args', function ( $args ) {
 } );
 
 function twb_settings() {
-	add_options_page( __('TWB Woocommerce Reviews Option Page', 'twb-woocommerce-reviews'), __('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'), 'administrator', 'twb-woocommerce-reviews', 'twb_wcr');
+	add_options_page( __('TWB Woocommerce Reviews Option Page', 'twb-woocommerce-reviews'), __('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'), 'manage_options', 'twb-woocommerce-reviews', 'twb_wcr');
 }
 // Register our settings. Add the settings section, and settings fields
 function twb_settings_register(){
