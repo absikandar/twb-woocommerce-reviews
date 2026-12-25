@@ -72,31 +72,20 @@ function twb_wc_reviews_admin_scripts( $hook_suffix ) {
 	wp_enqueue_script( 'twb_wcr_admin_js', TWB_WC_REVIEWS_URL . 'admin/js/admin_js.js', array('jquery', 'wp-color-picker'), TWB_WC_REVIEWS_VERSION, true);
 }
 
-// Register Frontend styles
+// Register frontend assets. They only load on pages that show the shortcode (see twb_wcr_enqueue_assets()).
 add_action('wp_enqueue_scripts', 'twb_wc_reviews_scripts');
 function twb_wc_reviews_scripts() {
-		wp_enqueue_style( 'twb_wc_reviews_styles', TWB_WC_REVIEWS_URL. 'inc/css/twb_wc_reviews_main.css', array(), TWB_WC_REVIEWS_VERSION, 'all' );
-		//wp_enqueue_style( 'twb_wc_reviews_dynamic_styles', TWB_WC_REVIEWS_URL. 'inc/css/twb_wc_reviews_dynamic.php', array(), null, null, 'all' );
-		wp_enqueue_style( 'twb_wc_reviews_slick_css', TWB_WC_REVIEWS_URL . 'inc/css/slick.css', array(), TWB_WC_REVIEWS_VERSION, 'all' );
-		wp_enqueue_script( 'twb_wc_reviews_slick_js', TWB_WC_REVIEWS_URL . 'inc/js/slick.min.js', array(), TWB_WC_REVIEWS_VERSION, true);
-		//wp_enqueue_script( 'twb_wc_reviews_custom_js', TWB_WC_REVIEWS_URL . 'inc/js/twb_wc_reviews_custom.php', array(), null, true);
-		
-		$options =   get_option( 'twb_wc_reviews_option' );
-		if( isset($options['twb_wcr_layout']) && $options['twb_wcr_layout'] == 'List')  {
-			wp_dequeue_style( 'twb_wc_reviews_slick_css' );
-			wp_dequeue_script( 'twb_wc_reviews_slick_js' );
-		}
-		if( isset($options['twb_wcr_layout']) && $options['twb_wcr_layout'] == 'Masonry')  {	
-			wp_dequeue_style( 'twb_wc_reviews_slick_css' );
-			wp_dequeue_script( 'twb_wc_reviews_slick_js' );
-			wp_enqueue_script( 'masonry' );	
-		
-			if(isset ($options['twb_wcr_ms_external_lib']) ) :
-				wp_dequeue_script( 'masonry' );
-				wp_enqueue_script( 'twb_wc_ms_external_lib', TWB_WC_REVIEWS_URL . 'inc/js/masonry_pkg.min.js', array('imagesloaded'), '4.2.2', true );
-			endif;
+	twb_wcr_register_assets();
+
+	// Shortcode in the page content: load now so the styles print in <head>.
+	// Elsewhere (widgets, templates, page builders) the shortcode loads them when it renders.
+	if ( is_singular() ) {
+		$post = get_post();
+		if ( $post && has_shortcode( $post->post_content, 'twb_wc_reviews' ) ) {
+			twb_wcr_enqueue_assets();
 		}
 	}
+}
 //include files
 require TWB_WC_REVIEWS_DIR . 'admin/options.php';
 require TWB_WC_REVIEWS_DIR . 'twb-output.php';

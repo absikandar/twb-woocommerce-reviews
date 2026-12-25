@@ -71,6 +71,9 @@ if(!is_admin()) {
 					shuffle( $twb_wc_reviews );
 				}
 
+				// Load the CSS/JS for this layout (only on pages that show reviews).
+				twb_wcr_enqueue_assets();
+
 				$grid_sizer = '';
 
 				//check to see what layout is selected
