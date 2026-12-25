@@ -2,11 +2,15 @@
 /* 
 Plugin Name: 		TWB Woocommerce Reviews
 Plugin URI: 		https://wppatch.com/plugins/
-Description: 		This plugin let's you add Woocommerce product reviews on a page/post using shortcode. You can specify reviews per product basis, exclude specific reviews, limit the number of reviews displayed and more. There are three layouts. Slider and List and Masonry. The plugin is responsive and easily customizable.
+Description: 		This plugin lets you add WooCommerce product reviews on a page/post using shortcode. You can specify reviews per product basis, exclude specific reviews, limit the number of reviews displayed and more. There are three layouts. Slider and List and Masonry. The plugin is responsive and easily customizable.
 Author: 			wpPatch
 Author URI: 		https://wppatch.com/
 Version: 			2.0.0
+Requires at least: 	6.5
+Requires PHP: 		7.4
 Requires Plugins: 	woocommerce
+WC requires at least: 7.1
+WC tested up to: 	11.4
 License:           	GPL v2 or later
 License URI:      	https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:       	twb-woocommerce-reviews
