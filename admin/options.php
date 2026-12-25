@@ -337,6 +337,12 @@ function twb_custom_css_fn() {
 	);
 }
 
+// Return $input[ $key ] if it is one of $allowed, otherwise $default.
+function twb_wcr_allowed_value( $input, $key, $allowed, $default ) {
+	$value = isset( $input[ $key ] ) && is_scalar( $input[ $key ] ) ? (string) $input[ $key ] : '';
+	return in_array( $value, $allowed, true ) ? $value : $default;
+}
+
 //sanitization
 function twb_wc_reviews_sanitize( $input ) {
 
@@ -360,21 +366,12 @@ function twb_wc_reviews_sanitize( $input ) {
     	}
     }
 
-    $output['twb_wcr_layout'] = isset($input['twb_wcr_layout'])
-        ? sanitize_text_field($input['twb_wcr_layout'])
-        : 'Slider';
+    // Select fields: only the listed values are allowed, anything else falls back to the default.
+    $output['twb_wcr_layout']        = twb_wcr_allowed_value( $input, 'twb_wcr_layout', array( 'Slider', 'List', 'Masonry' ), 'Slider' );
+    $output['twb_wcr_slider_effect'] = twb_wcr_allowed_value( $input, 'twb_wcr_slider_effect', array( 'Slide', 'Fade' ), 'Slide' );
+    $output['twb_wcr_layout_col']    = twb_wcr_allowed_value( $input, 'twb_wcr_layout_col', array( 'One', 'Two', 'Three' ), 'One' );
+    $output['twb_wcr_layout_ms_col'] = twb_wcr_allowed_value( $input, 'twb_wcr_layout_ms_col', array( '2', '3' ), '3' );
 
-    $output['twb_wcr_slider_effect'] = isset($input['twb_wcr_slider_effect'])
-        ? sanitize_text_field($input['twb_wcr_slider_effect'])
-        : 'Slide';
-
-    $output['twb_wcr_layout_col'] = isset($input['twb_wcr_layout_col'])
-        ? sanitize_text_field($input['twb_wcr_layout_col'])
-        : 'One';
-
-    $output['twb_wcr_layout_ms_col'] = (isset($input['twb_wcr_layout_ms_col']) && in_array($input['twb_wcr_layout_ms_col'], ['2','3'], true))
-        ? $input['twb_wcr_layout_ms_col']
-        : '3';
     // Empty or 0 = no limit (full review text).
     $output['twb_limit_review_txt'] = ! empty( $input['twb_limit_review_txt'] )
         ? absint( $input['twb_limit_review_txt'] )
