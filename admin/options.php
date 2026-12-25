@@ -24,6 +24,12 @@ function twb_wcr_handle_reset() {
 	exit;
 }
 
+// Strip ?twb_wcr_reset=1 from the address bar so the notice doesn't repeat on reload.
+add_filter( 'removable_query_args', function ( $args ) {
+	$args[] = 'twb_wcr_reset';
+	return $args;
+} );
+
 function twb_settings() {
 	add_options_page( __('TWB Woocommerce Reviews Option Page', 'twb-woocommerce-reviews'), __('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'), 'administrator', 'twb-woocommerce-reviews', 'twb_wcr');
 }
