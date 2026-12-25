@@ -35,6 +35,15 @@ define('TWB_WC_REVIEWS_DIR', plugin_dir_path( __FILE__ ));
 define('TWB_WC_REVIEWS_URL', plugin_dir_url( __FILE__ ));
 define('TWB_WC_REVIEWS_VERSION', '2.0.0');
 
+// Declare WooCommerce feature compatibility. The plugin only reads product reviews:
+// it never touches orders (HPOS) or the cart / checkout (blocks).
+add_action( 'before_woocommerce_init', function () {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+	}
+} );
+
 // Check if woocommerce is installed
 add_action('admin_notices', 'twb_wcr_admin_notice');
 function twb_wcr_admin_notice() {
