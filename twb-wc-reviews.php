@@ -5,7 +5,7 @@ Plugin URI: 		https://wppatch.com/plugins/
 Description: 		This plugin lets you add WooCommerce product reviews on a page/post using shortcode. You can specify reviews per product basis, exclude specific reviews, limit the number of reviews displayed and more. There are three layouts. Slider and List and Masonry. The plugin is responsive and easily customizable.
 Author: 			wpPatch
 Author URI: 		https://wppatch.com/
-Version: 			2.0.0
+Version: 			2.1.0
 Requires at least: 	6.5
 Requires PHP: 		7.4
 Requires Plugins: 	woocommerce
@@ -37,7 +37,7 @@ if (!defined('DS')) { define('DS','/'); }
 //Define plugin path
 define('TWB_WC_REVIEWS_DIR', plugin_dir_path( __FILE__ ));
 define('TWB_WC_REVIEWS_URL', plugin_dir_url( __FILE__ ));
-define('TWB_WC_REVIEWS_VERSION', '2.0.0');
+define('TWB_WC_REVIEWS_VERSION', '2.1.0');
 
 // Declare WooCommerce feature compatibility. The plugin only reads product reviews:
 // it never touches orders (HPOS) or the cart / checkout (blocks).
