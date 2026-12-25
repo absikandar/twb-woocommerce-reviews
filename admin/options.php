@@ -107,7 +107,10 @@ function twb_limit_review_txt_fn() {
 	if (!isset( $options['twb_limit_review_txt'] )) 
   	$options['twb_limit_review_txt'] = "";
 	
-	echo'<input type="number" id="'.esc_attr('twb_limit_review_txt').'" class="" name="'.esc_attr('twb_wc_reviews_option[twb_limit_review_txt]').'" value="'.intval($options['twb_limit_review_txt']). '" /> '.esc_html_e( 'Number Only - Leave Empty to display full review text.', 'twb-woocommerce-reviews');
+	$limit = absint( $options['twb_limit_review_txt'] );
+
+	echo '<input type="number" min="0" id="twb_limit_review_txt" name="twb_wc_reviews_option[twb_limit_review_txt]" value="' . ( $limit ? esc_attr( $limit ) : '' ) . '" /> ';
+	esc_html_e( 'Number Only - Leave Empty to display full review text.', 'twb-woocommerce-reviews' );
 
 }
 
@@ -329,8 +332,9 @@ function twb_wc_reviews_sanitize( $input ) {
     $output['twb_wcr_layout_ms_col'] = (isset($input['twb_wcr_layout_ms_col']) && in_array($input['twb_wcr_layout_ms_col'], ['2','3'], true))
         ? $input['twb_wcr_layout_ms_col']
         : '3';
-    $output['twb_limit_review_txt'] = isset($input['twb_limit_review_txt'])
-        ? absint($input['twb_limit_review_txt'])
+    // Empty or 0 = no limit (full review text).
+    $output['twb_limit_review_txt'] = ! empty( $input['twb_limit_review_txt'] )
+        ? absint( $input['twb_limit_review_txt'] )
         : '';
 
     $output['twb_wcr_slider_speed'] = isset($input['twb_wcr_slider_speed'])

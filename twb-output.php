@@ -160,15 +160,15 @@ if(!is_admin()) {
 			<a href="<?php echo esc_url( get_comment_link( $twb_wc_review->comment_ID ) ); ?>">
 			<?php endif; ?>
 			<div class="twb_wc_reviews_ct"><?php 
-				$comment = get_comment_text($twb_wc_review->comment_ID);
-				if( isset($options['twb_limit_review_txt']) && !empty($options['twb_limit_review_txt']) ) {
-					$twb_txt_limit = esc_attr( $options['twb_limit_review_txt'] );
-				}else{
-					$twb_txt_limit = esc_attr( "500" );				
+				$comment       = wp_strip_all_tags( get_comment_text( $twb_wc_review->comment_ID ) );
+				$twb_txt_limit = ! empty( $options['twb_limit_review_txt'] ) ? absint( $options['twb_limit_review_txt'] ) : 0;
+
+				// Empty or 0 = show the full review text.
+				if ( $twb_txt_limit ) {
+					$comment = wp_trim_words( $comment, $twb_txt_limit, '' );
 				}
-				//echo apply_filters('the_content', wp_trim_words( $comment, $twb_txt_limit, '' ) );
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo '<p>'.wp_strip_all_tags( wp_trim_words( $comment, $twb_txt_limit, '' ) ) .'</p>';				
+
+				echo '<p>' . esc_html( $comment ) . '</p>';
 			?></div>
 			<?php if(!isset ($options['twb_remove_review_link']) ):?>
 			</a>
