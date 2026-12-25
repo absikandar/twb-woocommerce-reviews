@@ -1,10 +1,10 @@
 === TWB Woocommerce Reviews ===
 Contributors: absikandar
 Tags: woocommerce review, reviews, testimonials, e-commerce, product review
-Donate link: https://wppatch.com/plugins/
+Donate link: https://buy.wppatch.com/l/twb-woocommerce-reviews
 Requires at least: 4.6
-Tested up to: 6.6.2
-Stable tag: 1.7.7
+Tested up to: 7.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,20 @@ AND with attributes
 8. Comments Order by Random
 
 == Changelog ==
+
+= 2.0.0 =
+* Fix: Revised whole plugin code to meet latest WordPress coding standards.
+* Fix: Masonry columns issue fixed.
+* Fix: External libraries are now packaged within the plugin. 
+* Fix: Translation string updates.
+* Fix: Compatibility with WordPress 7.0.
+* Fix: A large number of minor fixes / updates are included in this version.
+
+
+= 1.7.8 =
+
+* Fix: Cross Site Request Forgery (CSRF) => Thanks to Nguyen Xuan Chien
+
 
 = 1.7.7 =
 

@@ -1,6 +1,6 @@
 <?php 
 // Exit if accessed directly
-if (!defined('ABSPATH')) {  echo "Oops! No direct access please :)"; exit; }
+if ( !defined( 'ABSPATH' ) ) exit;
 
 //only load on frontend
 if(!is_admin()){
@@ -46,6 +46,7 @@ if(!is_admin()){
 					}
 		<?php }
 				if(isset($options['twb_wcr_custom_css']) ) { 
+					// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo wp_strip_all_tags($options['twb_wcr_custom_css']); 
 				}
 	?> 
@@ -63,9 +64,9 @@ if(!is_admin()){
 						$container.imagesLoaded( function() {
 							$container.masonry({
 								itemSelector: '.twb_wc_reviews', // this is the item selector
-								columnWidth: '.twb_wc_reviews',
+								columnWidth: '.twb_wc_reviews_msnry_selector',
 								percentPosition: true,
-								fitWidth: true,
+								fitWidth: false,
 								gutter:<?php if(!isset($options['twb_wcr_ms_gutter'])) {echo esc_attr( '20' );}else{ echo esc_attr( $options['twb_wcr_ms_gutter'] ); }?>,
 							});
 						});

@@ -1,4 +1,6 @@
 <?php
+// Exit if accessed directly
+if ( !defined( 'ABSPATH' ) ) exit;
 //this helps rendering shortcode content in backend. Especially Elementor editor.
 if(!is_admin()) {
 	// Add Shortcode 
@@ -46,9 +48,13 @@ if(!is_admin()) {
 				
 				$options =   get_option( 'twb_wc_reviews_option' ); 
 
+				//var_dump($options['twb_random_order']);
+
 				if(isset($options['twb_random_order']) ) {
 					shuffle( $twb_wc_reviews );
 				}
+
+				$grid_sizer = '';
 
 				//check to see what layout is selected
 				if(!isset($options['twb_wcr_layout']) ) {
@@ -81,20 +87,26 @@ if(!is_admin()) {
 					}
 					
 					//check to see column count
-					if($options['twb_wcr_layout_ms_col'] == '3') {
-						$mscol = 'width: calc(33.33% - '.$gutter.'px); float:left; margin:0 0 20px; ';
-					} elseif($options['twb_wcr_layout_ms_col'] == '2') {
+					if($options['twb_wcr_layout_ms_col'] == '2') {
 						$mscol = 'width: calc(50% - '.$gutter.'px); float:left; margin:0 0 20px;';
+						$grid_sizer = 'width: calc(50% - '.$gutter.'px);';
 					} else {
 						$mscol = 'width: calc(33.33% - '.$gutter.'px); float:left; margin:0 0 20px;';
-					}		
+						$grid_sizer = 'width: calc(33.33% - '.$gutter.'px);';
+					}
+
 				}else{
 					$layout = '';
 				}
 	?>
 	<div class="twb_wc_reviews_wrapper">
-	<div class="twb_wc_reviews_slide_wrap <?php echo $layout; ?>">
-		<?php  
+	<div class="twb_wc_reviews_slide_wrap <?php 
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $layout; ?>">
+		<?php 
+			if( !empty($grid_sizer) ) { ?>
+				<div class="twb_wc_reviews_msnry_selector" style="<?php echo esc_attr( $grid_sizer ); ?>"></div>
+			<?php }
 					$count = 1;			
 					foreach ( $twb_wc_reviews as $twb_wc_review ) { 				
 					if( $count % 3 == 0 && isset($options['twb_wcr_layout']) && $options['twb_wcr_layout'] == 'List' && $options['twb_wcr_layout_col'] == 'Three' ) {
@@ -106,7 +118,9 @@ if(!is_admin()) {
 					}
 				?>
 				
-		<div class="twb_wc_reviews <?php //echo $layout; ?>" style="<?php if(isset ($col) ) { echo $col; } ?> <?php if(isset ($mscol) ) { echo $mscol; } ?> margin-right:<?php echo $margin; ?>;">
+		<div class="twb_wc_reviews <?php //echo $layout; ?>" style="<?php 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if(isset ($col) ) { echo $col; } ?> <?php if(isset ($mscol) ) { echo $mscol; } ?> margin-right:<?php echo $margin; ?>;">
 		<div>
 			<div class="twb_wc_reviews_product_thumb">
 			<?php if(!isset ($options['twb_remove_p_link']) ):?>		
@@ -129,10 +143,14 @@ if(!is_admin()) {
 			$rating = intval( get_comment_meta( $twb_wc_review->comment_ID, 'rating', true ) );
 			if ( $rating && get_option( 'woocommerce_enable_review_rating' ) == 'yes' && !isset($options['twb_hide_star'] )  ) : ?>
 				<div class="woocommerce twb_wc_reviews_ratings_wrap">
-					<div style="color:<?php if(isset($options['twb_wcr_txtcolor'])) echo esc_attr( $options['twb_wcr_txtcolor'] );?>;" class="star-rating" title="<?php echo sprintf( __( 'Rated %d out of 5', 'woocommerce' ), $rating ) ?>">
-						<span style="width:<?php echo ( $rating / 5 ) * 100; ?>%">
-							<strong><?php echo $rating; ?></strong>
-								<?php _e( 'out of 5', 'twb_wc_reviews' ); ?>
+					<div style="color:<?php if(isset($options['twb_wcr_txtcolor'])) echo esc_attr( $options['twb_wcr_txtcolor'] );?>;" class="star-rating" title="<?php 
+					/* translators: %d is the rating value out of 5 */
+					echo esc_html(sprintf( __( 'Rated %d out of 5', 'twb-woocommerce-reviews' ), $rating ) ); ?>">
+						<span style="width:<?php 
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo ( $rating / 5 ) * 100; ?>%">
+							<strong><?php echo esc_attr($rating); ?></strong>
+								<?php esc_html_e( 'out of 5', 'twb-woocommerce-reviews' ); ?>
 						</span>
 					</div>
 				</div>
@@ -149,6 +167,7 @@ if(!is_admin()) {
 					$twb_txt_limit = esc_attr( "500" );				
 				}
 				//echo apply_filters('the_content', wp_trim_words( $comment, $twb_txt_limit, '' ) );
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo '<p>'.wp_strip_all_tags( wp_trim_words( $comment, $twb_txt_limit, '' ) ) .'</p>';				
 			?></div>
 			<?php if(!isset ($options['twb_remove_review_link']) ):?>
@@ -158,13 +177,14 @@ if(!is_admin()) {
 			//Avatar
 			$twb_avatar= get_avatar( $twb_wc_review, apply_filters( 'woocommerce_review_gravatar_size', '60' ), '' );
 				if( !isset($options['twb_hide_avatar'] )  ) 
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo '<div class="twb_wc_reviews_avatar">'.$twb_avatar.'</div>';
 				//author
 				if(!isset($options['twb_hide_author']) )
-					echo'<div class="twb_wcr_author">' .get_comment_author($twb_wc_review). '</div>';
+					echo'<div class="twb_wcr_author">' .esc_html( get_comment_author($twb_wc_review) ). '</div>';
 				//date
 				if(isset($options['twb_show_date']) )
-					echo'<div class="twb_wcr_date">'. get_comment_date( wc_date_format(),  $twb_wc_review ). '</div>';
+					echo'<div class="twb_wcr_date">'. esc_html(get_comment_date( wc_date_format(),  $twb_wc_review )). '</div>';
 			?>
 		</div>
 		</div>
@@ -190,11 +210,11 @@ if(!is_admin()) {
 	<?php
 			//if reviews
 			} else {
-				echo esc_html_e( 'Either the reviews are pending or there are no reviews at all!', 'twb-wc-reviews' );
+				echo esc_html_e( 'Either the reviews are pending or there are no reviews at all!', 'twb-woocommerce-reviews' );
 			}
 			//if wc is installed
 			}else {
-				echo esc_html_e( 'Please install Woocommerce plugin first.', 'twb-wc-reviews' );	
+				echo esc_html_e( 'Please install Woocommerce plugin first.', 'twb-woocommerce-reviews' );	
 			}
 			
 			$twb_wcr_shortcode_deploy = ob_get_clean();
