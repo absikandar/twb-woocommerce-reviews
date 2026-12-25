@@ -101,6 +101,19 @@ function twb_wcr_inline_css( $options ) {
 	return $css;
 }
 
+// Shortcode messages (no reviews, WooCommerce missing): shown only to users who can edit content,
+// so visitors just see nothing.
+function twb_wcr_editor_notice( $message ) {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+	printf(
+		'<p class="twb_wcr_editor_notice">%s <em>%s</em></p>',
+		esc_html( $message ),
+		esc_html__( '(Only visible to logged-in editors.)', 'twb-woocommerce-reviews' )
+	);
+}
+
 // Slider init script.
 function twb_wcr_slider_js( $options ) {
 	$fade  = ( isset( $options['twb_wcr_slider_effect'] ) && 'Fade' === $options['twb_wcr_slider_effect'] ) ? 'true' : 'false';

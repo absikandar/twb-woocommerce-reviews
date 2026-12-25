@@ -230,11 +230,11 @@ if(!is_admin()) {
 	<?php
 			//if reviews
 			} else {
-				esc_html_e( 'Either the reviews are pending or there are no reviews at all!', 'twb-woocommerce-reviews' );
+				twb_wcr_editor_notice( __( 'Either the reviews are pending or there are no reviews at all!', 'twb-woocommerce-reviews' ) );
 			}
 			//if wc is installed
 			}else {
-				esc_html_e( 'Please install Woocommerce plugin first.', 'twb-woocommerce-reviews' );	
+				twb_wcr_editor_notice( __( 'Please install Woocommerce plugin first.', 'twb-woocommerce-reviews' ) );
 			}
 			
 			$twb_wcr_shortcode_deploy = ob_get_clean();
