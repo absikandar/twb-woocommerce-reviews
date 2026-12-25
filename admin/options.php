@@ -143,7 +143,8 @@ function twb_random_order_fn() {
 	if (!isset( $options['twb_random_order'] )) 
   	$options['twb_random_order'] = 0;
 	
-	echo'<input type="checkbox" id="'.esc_attr('twb_random_order').'" name="'.esc_attr('twb_wc_reviews_option[twb_random_order]').'" value="1" ' . checked(1, $options['twb_random_order'], false) . '/> '.esc_html_e('Select this checkbox if you want to display comments in random order.', 'twb-woocommerce-reviews');
+	echo'<input type="checkbox" id="'.esc_attr('twb_random_order').'" name="'.esc_attr('twb_wc_reviews_option[twb_random_order]').'" value="1" ' . checked(1, $options['twb_random_order'], false) . '/> ';
+	esc_html_e( 'Select this checkbox if you want to display comments in random order.', 'twb-woocommerce-reviews' );
 
 }
 
@@ -180,7 +181,7 @@ function twb_layout_slider_effect_fn() {
 	}
 	echo "</select>";
 	
-	echo esc_html_e('(Only applicable if slider layout is selected)', 'twb-woocommerce-reviews');
+	esc_html_e('(Only applicable if slider layout is selected)', 'twb-woocommerce-reviews');
 
 }
 
@@ -193,7 +194,7 @@ function twb_layout_slider_speed_fn() {
 	
 	echo'<input type="number" id="'.esc_attr('twb_wcr_slider_speed').'" class="" name="'.esc_attr('twb_wc_reviews_option[twb_wcr_slider_speed]').'" value="'.intval( $options['twb_wcr_slider_speed'] ).'" />';
 	
-	echo esc_html_e('Default = 300 (Only applicable if slider layout is selected)', 'twb-woocommerce-reviews');
+	esc_html_e('Default = 300 (Only applicable if slider layout is selected)', 'twb-woocommerce-reviews');
 	
 }
 
@@ -212,7 +213,7 @@ function twb_layout_col_fn() {
 		echo "<option value='".esc_attr($item)."' $selected>".esc_html($item)."</option>";// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 	echo "</select>";
-	echo esc_html_e('(Only applicable if List layout is selected)', 'twb-woocommerce-reviews');
+	esc_html_e('(Only applicable if List layout is selected)', 'twb-woocommerce-reviews');
 
 }
 
@@ -231,7 +232,7 @@ function twb_layout_ms_col_fn() {
 		echo "<option id='".esc_attr($item)."' value='".esc_attr($item)."' $selected>".esc_html($item)."</option>";// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 	echo "</select>";
-	echo esc_html_e('(Only applicable if Masonry layout is selected)', 'twb-woocommerce-reviews');
+	esc_html_e('(Only applicable if Masonry layout is selected)', 'twb-woocommerce-reviews');
 
 }
 
@@ -244,7 +245,7 @@ function twb_layout_ms_gutter_fn() {
 	
 	echo'<input type="number" id="'.esc_attr('twb_wcr_ms_gutter').'" class="" name="'.esc_attr('twb_wc_reviews_option[twb_wcr_ms_gutter]').'" value="'.intval( $options['twb_wcr_ms_gutter'] ). '" />';
 	
-	echo esc_html_e('Default = 20 (Only change if necessary.)', 'twb-woocommerce-reviews');
+	esc_html_e('Default = 20 (Only change if necessary.)', 'twb-woocommerce-reviews');
 
 }
 
@@ -257,7 +258,7 @@ function twb_wcr_ms_external_lib_fn() {
 	
 	echo'<input type="checkbox" id="'.esc_attr('twb_wcr_ms_external_lib').'" name="'.esc_attr('twb_wc_reviews_option[twb_wcr_ms_external_lib]').'" value="1" ' . checked(1, $options['twb_wcr_ms_external_lib'], false) . '/>';
 	
-	echo esc_html_e('Default is Disabled (Only check this box if wordpress masonry library not working.)', 'twb-woocommerce-reviews');
+	esc_html_e('Default is Disabled (Only check this box if wordpress masonry library not working.)', 'twb-woocommerce-reviews');
 }
 
 function twb_bgcolor_fn() {
@@ -408,7 +409,7 @@ function twb_wcr() {
 <div class="wrap">
   <div class="icon32" id="icon-options-general"><br>
   </div>
-  <h2><?php echo esc_html_e('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'); ?></h2>
+  <h2><?php esc_html_e('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'); ?></h2>
   <div class="" style="float:left; width: 70%; overflow:hidden; ">
     <form action="options.php" method="post" id="twb_form">
 	<input style="float:right; margin-right:15px;" name="Submit" type="submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'twb-woocommerce-reviews'); ?>" />
@@ -422,9 +423,9 @@ function twb_wcr() {
 	<div class="wrap">
 		<div class="">
 			<p class="submit"></p> 
-			<h1><?php echo esc_html_e('Reset Defaults','twb-woocommerce-reviews'); ?></h1>
+			<h1><?php esc_html_e('Reset Defaults','twb-woocommerce-reviews'); ?></h1>
 			<form method="post" action="">
-				<p><strong><?php echo esc_html_e('Click the button below to load Default Settings: (After resetting, refresh the page to load default values.)', 'twb-woocommerce-reviews'); ?></strong></p> 
+				<p><strong><?php esc_html_e('Click the button below to load Default Settings: (After resetting, refresh the page to load default values.)', 'twb-woocommerce-reviews'); ?></strong></p> 
 				<input type="hidden" name="action" value="twb_wcr_reset" />
 				<?php wp_nonce_field( 'twb_wcr_nonce_act', 'twb_wcr_nonce' ); ?>
 				<input name="twb_wcr_reset" class="button button-secondary" type="submit" value="<?php esc_attr_e('Reset to default settings', 'twb-woocommerce-reviews'); ?>" >
