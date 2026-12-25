@@ -27,18 +27,38 @@ if(!is_admin()) {
 		if ($a['exclude_product']) {
 			$exclude_product = array_map('intval', explode( ',', $a['exclude_product'] ) );
 		}
-		$twb_wc_reviews = get_comments( 
-			array( 
-				'status' => 'approve', 
-				'post_status' => 'publish', 
-				'post_type' => 'product',
-				'parent' => '0',
-				'post__in' => $product_id,
-				'number' => intval( $a['number'] ),
-				'comment__not_in' => $exclude,
-				'post__not_in' => $exclude_product,
-				) 
-			);
+		$options      = get_option( 'twb_wc_reviews_option' );
+		$is_random    = isset( $options['twb_random_order'] );
+		$review_limit = absint( $a['number'] );
+
+		$review_args = array(
+			'status'          => 'approve',
+			'post_status'     => 'publish',
+			'post_type'       => 'product',
+			'parent'          => '0',
+			'post__in'        => $product_id,
+			'number'          => $review_limit,
+			'comment__not_in' => $exclude,
+			'post__not_in'    => $exclude_product,
+		);
+
+		if ( $is_random && $review_limit ) {
+			// Random order with a limit: pick random reviews from all matching ones,
+			// not just shuffle the newest N. Fetch IDs only (light query), then load the picked ones.
+			$review_ids = get_comments( array_merge( $review_args, array( 'fields' => 'ids', 'number' => 0 ) ) );
+			shuffle( $review_ids );
+			$review_ids = array_slice( $review_ids, 0, $review_limit );
+
+			$twb_wc_reviews = $review_ids ? get_comments(
+				array(
+					'comment__in' => $review_ids,
+					'orderby'     => 'comment__in', // keep the shuffled order
+					'status'      => 'approve',
+				)
+			) : array();
+		} else {
+			$twb_wc_reviews = get_comments( $review_args );
+		}
 
 			//if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
 
@@ -46,11 +66,8 @@ if(!is_admin()) {
 
 			if ( $twb_wc_reviews ) {
 				
-				$options =   get_option( 'twb_wc_reviews_option' ); 
-
-				//var_dump($options['twb_random_order']);
-
-				if(isset($options['twb_random_order']) ) {
+				// No limit: all reviews were loaded, so just shuffle them.
+				if ( $is_random && ! $review_limit ) {
 					shuffle( $twb_wc_reviews );
 				}
 
