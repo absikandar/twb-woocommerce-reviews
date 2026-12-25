@@ -4,6 +4,26 @@ if ( !defined( 'ABSPATH' ) ) exit;
 // Add sub page to the Settings Menu
 add_action('admin_menu', 'twb_settings');
 add_action('admin_init', 'twb_settings_register' );
+add_action('admin_init', 'twb_wcr_handle_reset' );
+
+// Reset settings to defaults. Runs before the page renders, then redirects back.
+function twb_wcr_handle_reset() {
+	if ( ! isset( $_POST['twb_wcr_reset'] ) ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You do not have permission to reset these settings.', 'twb-woocommerce-reviews' ) );
+	}
+
+	check_admin_referer( 'twb_wcr_nonce_act', 'twb_wcr_nonce' );
+
+	delete_option( 'twb_wc_reviews_option' );
+
+	wp_safe_redirect( add_query_arg( 'twb_wcr_reset', '1', admin_url( 'options-general.php?page=twb-woocommerce-reviews' ) ) );
+	exit;
+}
+
 function twb_settings() {
 	add_options_page( __('TWB Woocommerce Reviews Option Page', 'twb-woocommerce-reviews'), __('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'), 'administrator', 'twb-woocommerce-reviews', 'twb_wcr');
 }
@@ -410,6 +430,12 @@ function twb_wcr() {
   <div class="icon32" id="icon-options-general"><br>
   </div>
   <h2><?php esc_html_e('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'); ?></h2>
+  <?php
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only, set by our own redirect.
+	if ( isset( $_GET['twb_wcr_reset'] ) ) {
+		printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html__( 'Plugin settings have been reset to defaults.', 'twb-woocommerce-reviews' ) );
+	}
+  ?>
   <div class="" style="float:left; width: 70%; overflow:hidden; ">
     <form action="options.php" method="post" id="twb_form">
 	<input style="float:right; margin-right:15px;" name="Submit" type="submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'twb-woocommerce-reviews'); ?>" />
@@ -425,28 +451,13 @@ function twb_wcr() {
 			<p class="submit"></p> 
 			<h1><?php esc_html_e('Reset Defaults','twb-woocommerce-reviews'); ?></h1>
 			<form method="post" action="">
-				<p><strong><?php esc_html_e('Click the button below to load Default Settings: (After resetting, refresh the page to load default values.)', 'twb-woocommerce-reviews'); ?></strong></p> 
+				<p><strong><?php esc_html_e('Click the button below to restore the default settings.', 'twb-woocommerce-reviews'); ?></strong></p> 
 				<input type="hidden" name="action" value="twb_wcr_reset" />
 				<?php wp_nonce_field( 'twb_wcr_nonce_act', 'twb_wcr_nonce' ); ?>
 				<input name="twb_wcr_reset" class="button button-secondary" type="submit" value="<?php esc_attr_e('Reset to default settings', 'twb-woocommerce-reviews'); ?>" >
 			</form>
 		</div>
 	</div>
-	<?php 
-		if( isset($_POST['twb_wcr_reset']) ) { 
-			if ( ! isset( $_POST['twb_wcr_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash ($_POST['twb_wcr_nonce']) ), 'twb_wcr_nonce_act' ) ) {
-				$class = 'notice notice-error is-dismissible';
-				$message = __( 'Sorry, your nonce did not verify. Please reload the page and try to reset again.', 'twb-woocommerce-reviews' );
-				printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
-			} else {
-				//nonce looks OK. proceed.
-				delete_option('twb_wc_reviews_option');
-				$class = 'notice notice-success is-dismissible';
-				$message = __( 'Plugins settings have been reset. Please reload this page to load default values.', 'twb-woocommerce-reviews' );
-				printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
-			}
-		}
-	?>
 </div>
 
 <div class="postbox" style="float:right; width: 25%; padding:10px;">
