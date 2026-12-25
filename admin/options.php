@@ -36,7 +36,9 @@ function twb_settings() {
 // Register our settings. Add the settings section, and settings fields
 function twb_settings_register(){
 	register_setting( 'twb_wc_reviews_settings', 'twb_wc_reviews_option', [ 'sanitize_callback' => 'twb_wc_reviews_sanitize'] );
-		add_settings_section('twb_section', __('Customize Layout', 'twb-woocommerce-reviews'), 'twb_section_fn', __FILE__);		
+		add_settings_section( 'twb_section', __( 'Display', 'twb-woocommerce-reviews' ), 'twb_section_fn', __FILE__ );
+		add_settings_section( 'twb_section_layout', __( 'Layout', 'twb-woocommerce-reviews' ), 'twb_section_fn', __FILE__ );
+		add_settings_section( 'twb_section_style', __( 'Colors & CSS', 'twb-woocommerce-reviews' ), 'twb_section_fn', __FILE__ );
 		add_settings_field( 'twb_hide_pimg',  __('Hide Product Image?', 'twb-woocommerce-reviews'),  'twb_hide_pimg_fn',  __FILE__,  'twb_section' );
 		add_settings_field( 'twb_hide_pname',  __('Hide Product Name?', 'twb-woocommerce-reviews'),  'twb_hide_pname_fn',  __FILE__,  'twb_section' );
 		add_settings_field( 'twb_remove_p_link',  __('Remove Product link from title and image?', 'twb-woocommerce-reviews'),  'twb_remove_p_link_fn',  __FILE__,  'twb_section' );
@@ -47,20 +49,25 @@ function twb_settings_register(){
 		add_settings_field('twb_hide_author', __('Hide Review Author Name?', 'twb-woocommerce-reviews'), 'twb_hide_author_fn', __FILE__, 'twb_section');
 		add_settings_field('twb_show_date', __('Display Review Date?', 'twb-woocommerce-reviews'), 'twb_show_date_fn', __FILE__, 'twb_section');
 		add_settings_field('twb_random_order', __('Randomize Comments Display?', 'twb-woocommerce-reviews'), 'twb_random_order_fn', __FILE__, 'twb_section');
-		add_settings_field('twb_wcr_layout', __('Select Layout', 'twb-woocommerce-reviews'), 'twb_layout_select_fn', __FILE__, 'twb_section');
-		add_settings_field('twb_wcr_slider_effect', __('Slider Effect', 'twb-woocommerce-reviews'), 'twb_layout_slider_effect_fn', __FILE__, 'twb_section', array( 'class' => 'twb_slider' ));
-		add_settings_field('twb_wcr_slider_speed', __('Slider/Fade Effect Speed (in milliseconds)', 'twb-woocommerce-reviews'), 'twb_layout_slider_speed_fn', __FILE__, 'twb_section', array( 'class' => 'twb_slider' ));
-		add_settings_field('twb_wcr_layout_col', __('Select Columns', 'twb-woocommerce-reviews'), 'twb_layout_col_fn', __FILE__, 'twb_section', array( 'class' => 'twb_list' ));
-		add_settings_field('twb_wcr_layout_ms_col', __('Masonry Columns', 'twb-woocommerce-reviews'), 'twb_layout_ms_col_fn', __FILE__, 'twb_section', array( 'class' => 'twb_ms' ) );
-		add_settings_field('twb_wcr_ms_gutter', __('Masonry Gutter Size', 'twb-woocommerce-reviews'), 'twb_layout_ms_gutter_fn', __FILE__, 'twb_section', array( 'class' => 'twb_ms' ));
-		add_settings_field('twb_wcr_ms_external_lib', __('Load External Masonry Library (leave unchecked if not sure)', 'twb-woocommerce-reviews'), 'twb_wcr_ms_external_lib_fn', __FILE__, 'twb_section', array( 'class' => 'twb_ms' ));
-		add_settings_field('twb_wcr_bgcolor', __('Background Color', 'twb-woocommerce-reviews'), 'twb_bgcolor_fn', __FILE__, 'twb_section');
-		add_settings_field('twb_wcr_txtcolor', __('Text Color', 'twb-woocommerce-reviews'), 'twb_txtcolor_fn', __FILE__, 'twb_section');	
-		add_settings_field('twb_wcr_custom_css', __('Custom CSS', 'twb-woocommerce-reviews'), 'twb_custom_css_fn', __FILE__, 'twb_section');
+		add_settings_field('twb_wcr_layout', __('Select Layout', 'twb-woocommerce-reviews'), 'twb_layout_select_fn', __FILE__, 'twb_section_layout');
+		add_settings_field('twb_wcr_slider_effect', __('Slider Effect', 'twb-woocommerce-reviews'), 'twb_layout_slider_effect_fn', __FILE__, 'twb_section_layout', array( 'class' => 'twb_slider' ));
+		add_settings_field('twb_wcr_slider_speed', __('Slider/Fade Effect Speed (in milliseconds)', 'twb-woocommerce-reviews'), 'twb_layout_slider_speed_fn', __FILE__, 'twb_section_layout', array( 'class' => 'twb_slider' ));
+		add_settings_field('twb_wcr_layout_col', __('Select Columns', 'twb-woocommerce-reviews'), 'twb_layout_col_fn', __FILE__, 'twb_section_layout', array( 'class' => 'twb_list' ));
+		add_settings_field('twb_wcr_layout_ms_col', __('Masonry Columns', 'twb-woocommerce-reviews'), 'twb_layout_ms_col_fn', __FILE__, 'twb_section_layout', array( 'class' => 'twb_ms' ) );
+		add_settings_field('twb_wcr_ms_gutter', __('Masonry Gutter Size', 'twb-woocommerce-reviews'), 'twb_layout_ms_gutter_fn', __FILE__, 'twb_section_layout', array( 'class' => 'twb_ms' ));
+		add_settings_field('twb_wcr_ms_external_lib', __('Load External Masonry Library (leave unchecked if not sure)', 'twb-woocommerce-reviews'), 'twb_wcr_ms_external_lib_fn', __FILE__, 'twb_section_layout', array( 'class' => 'twb_ms' ));
+		add_settings_field('twb_wcr_bgcolor', __('Background Color', 'twb-woocommerce-reviews'), 'twb_bgcolor_fn', __FILE__, 'twb_section_style');
+		add_settings_field('twb_wcr_txtcolor', __('Text Color', 'twb-woocommerce-reviews'), 'twb_txtcolor_fn', __FILE__, 'twb_section_style');	
+		add_settings_field('twb_wcr_custom_css', __('Custom CSS', 'twb-woocommerce-reviews'), 'twb_custom_css_fn', __FILE__, 'twb_section_style');
 }
 
 function twb_section_fn() {
 	echo'';	
+}
+
+// Help text shown under a settings field.
+function twb_wcr_field_desc( $text ) {
+	printf( '<p class="description">%s</p>', esc_html( $text ) );
 }
 
 function twb_hide_pimg_fn() {	
@@ -136,7 +143,7 @@ function twb_limit_review_txt_fn() {
 	$limit = absint( $options['twb_limit_review_txt'] );
 
 	echo '<input type="number" min="0" id="twb_limit_review_txt" name="twb_wc_reviews_option[twb_limit_review_txt]" value="' . ( $limit ? esc_attr( $limit ) : '' ) . '" /> ';
-	esc_html_e( 'Number Only - Leave Empty to display full review text.', 'twb-woocommerce-reviews' );
+	twb_wcr_field_desc( __( 'Number Only - Leave Empty to display full review text.', 'twb-woocommerce-reviews' ) );
 
 }
 
@@ -170,7 +177,7 @@ function twb_random_order_fn() {
   	$options['twb_random_order'] = 0;
 	
 	echo'<input type="checkbox" id="'.esc_attr('twb_random_order').'" name="'.esc_attr('twb_wc_reviews_option[twb_random_order]').'" value="1" ' . checked(1, $options['twb_random_order'], false) . '/> ';
-	esc_html_e( 'Select this checkbox if you want to display comments in random order.', 'twb-woocommerce-reviews' );
+	twb_wcr_field_desc( __( 'Select this checkbox if you want to display comments in random order.', 'twb-woocommerce-reviews' ) );
 
 }
 
@@ -207,7 +214,7 @@ function twb_layout_slider_effect_fn() {
 	}
 	echo "</select>";
 	
-	esc_html_e('(Only applicable if slider layout is selected)', 'twb-woocommerce-reviews');
+	twb_wcr_field_desc( __( '(Only applicable if slider layout is selected)', 'twb-woocommerce-reviews' ) );
 
 }
 
@@ -220,7 +227,7 @@ function twb_layout_slider_speed_fn() {
 	
 	echo'<input type="number" id="'.esc_attr('twb_wcr_slider_speed').'" class="" name="'.esc_attr('twb_wc_reviews_option[twb_wcr_slider_speed]').'" value="'.intval( $options['twb_wcr_slider_speed'] ).'" />';
 	
-	esc_html_e('Default = 300 (Only applicable if slider layout is selected)', 'twb-woocommerce-reviews');
+	twb_wcr_field_desc( __( 'Default = 300 (Only applicable if slider layout is selected)', 'twb-woocommerce-reviews' ) );
 	
 }
 
@@ -239,7 +246,7 @@ function twb_layout_col_fn() {
 		echo "<option value='".esc_attr($item)."' $selected>".esc_html($item)."</option>";// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 	echo "</select>";
-	esc_html_e('(Only applicable if List layout is selected)', 'twb-woocommerce-reviews');
+	twb_wcr_field_desc( __( '(Only applicable if List layout is selected)', 'twb-woocommerce-reviews' ) );
 
 }
 
@@ -258,7 +265,7 @@ function twb_layout_ms_col_fn() {
 		echo "<option id='".esc_attr($item)."' value='".esc_attr($item)."' $selected>".esc_html($item)."</option>";// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 	echo "</select>";
-	esc_html_e('(Only applicable if Masonry layout is selected)', 'twb-woocommerce-reviews');
+	twb_wcr_field_desc( __( '(Only applicable if Masonry layout is selected)', 'twb-woocommerce-reviews' ) );
 
 }
 
@@ -271,7 +278,7 @@ function twb_layout_ms_gutter_fn() {
 	
 	echo'<input type="number" id="'.esc_attr('twb_wcr_ms_gutter').'" class="" name="'.esc_attr('twb_wc_reviews_option[twb_wcr_ms_gutter]').'" value="'.intval( $options['twb_wcr_ms_gutter'] ). '" />';
 	
-	esc_html_e('Default = 20 (Only change if necessary.)', 'twb-woocommerce-reviews');
+	twb_wcr_field_desc( __( 'Default = 20 (Only change if necessary.)', 'twb-woocommerce-reviews' ) );
 
 }
 
@@ -284,7 +291,7 @@ function twb_wcr_ms_external_lib_fn() {
 	
 	echo'<input type="checkbox" id="'.esc_attr('twb_wcr_ms_external_lib').'" name="'.esc_attr('twb_wc_reviews_option[twb_wcr_ms_external_lib]').'" value="1" ' . checked(1, $options['twb_wcr_ms_external_lib'], false) . '/>';
 	
-	esc_html_e('Default is Disabled (Only check this box if wordpress masonry library not working.)', 'twb-woocommerce-reviews');
+	twb_wcr_field_desc( __( 'Default is Disabled (Only check this box if wordpress masonry library not working.)', 'twb-woocommerce-reviews' ) );
 }
 
 function twb_bgcolor_fn() {
@@ -314,11 +321,20 @@ function twb_custom_css_fn() {
 	if ( !isset( $options['twb_wcr_custom_css'] ) ) {
 		$options['twb_wcr_custom_css'] = "";
 	} else {
-		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo'<div style="display:block;max-width:500px;min-height:100px;color:#bcbcbc;padding:10px;background-color:#fff;border:1px solid #ccc;">'.wp_strip_all_tags($options['twb_wcr_custom_css']).'</div>';
+		echo '<pre class="twb-wcr-legacy-css">' . esc_html( wp_strip_all_tags( $options['twb_wcr_custom_css'] ) ) . '</pre>';
 	}
-	
-	echo'<p style="color:red;">Security Update: This section is no longer supported for entering Custom CSS and will be removed in future updates. Please use Wordpress\'s default <a title="Add custom css here" href="customize.php">Custom CSS</a> section under Appearance > Customize > Additional CSS</p>';
+
+	printf(
+		'<p class="description twb-wcr-legacy-note">%s</p>',
+		wp_kses(
+			sprintf(
+				/* translators: %s: URL of the Customizer */
+				__( 'This field is no longer supported and will be removed in a future update. Please add your CSS under <a href="%s">Appearance &gt; Customize &gt; Additional CSS</a>.', 'twb-woocommerce-reviews' ),
+				esc_url( admin_url( 'customize.php' ) )
+			),
+			array( 'a' => array( 'href' => array() ) )
+		)
+	);
 }
 
 //sanitization
@@ -386,138 +402,122 @@ function twb_wc_reviews_sanitize( $input ) {
     return $output;
 }
 
+// Render each settings section in its own box.
+function twb_wcr_render_sections( $page ) {
+	global $wp_settings_sections;
+
+	if ( empty( $wp_settings_sections[ $page ] ) ) {
+		return;
+	}
+
+	foreach ( (array) $wp_settings_sections[ $page ] as $section ) {
+		echo '<div class="postbox twb-wcr-section" id="' . esc_attr( $section['id'] ) . '">';
+		if ( $section['title'] ) {
+			echo '<h2 class="twb-wcr-box-title">' . esc_html( $section['title'] ) . '</h2>';
+		}
+		echo '<div class="inside"><table class="form-table" role="presentation">';
+		do_settings_fields( $page, $section['id'] );
+		echo '</table></div></div>';
+	}
+}
+
 // Display the admin options page
 function twb_wcr() {
-?>
-<style type="text/css">
-.twb_left_col, .twb_right_col {
-	display: block;
-}
-.form-table th {
-	min-width: 200px;
-}
-</style>
-<script type="text/javascript">
-	jQuery(document).ready(function($){   
-		$('.twb_list, .twb_ms').hide();  
-		
-		$('#twb_wcr_layout').change(function(){
-			if($('#twb_wcr_layout').val() == 'List' ) {
-				$('.twb_list').show();
-				$('.twb_slider, .twb_ms').hide();
-				
-			} else if($('#twb_wcr_layout').val() == 'Masonry' ) {
-				
-				$('.twb_ms').show();
-				$('.twb_slider, .twb_list').hide();
-				
-			}else{
-				$('.twb_slider').show();
-				$('.twb_list, .twb_ms').hide();  
-			} 
-		});
-	
+	?>
+	<div class="wrap twb-wcr-wrap">
+
+		<div class="twb-wcr-header">
+			<h1 class="twb-wcr-header__title">
+				<?php esc_html_e( 'TWB Woocommerce Reviews', 'twb-woocommerce-reviews' ); ?>
+				<span class="twb-wcr-header__version"><?php echo esc_html( 'v' . TWB_WC_REVIEWS_VERSION ); ?></span>
+			</h1>
+			<a href="<?php echo esc_url( 'https://wppatch.com/contact/?utm_source=twb_wcr_header_feature' ); ?>" class="button button-primary" target="_blank" rel="noopener"><?php esc_html_e( 'Request a Custom Feature', 'twb-woocommerce-reviews' ); ?></a>
+		</div>
+		<hr class="wp-header-end">
+
 		<?php
-			$options =   get_option( 'twb_wc_reviews_option' );
-			if(isset( $options['twb_wcr_layout']) ) {
-				if($options['twb_wcr_layout'] == 'List') : ?>
-					$('.twb_list').show();
-					$('.twb_slider, .twb_ms').hide();				
-			<?php endif; 
-			if($options['twb_wcr_layout'] == 'Masonry') : ?>
-				$('.twb_ms').show();
-				$('.twb_slider, .twb_list').hide();				
-			<?php endif; 
-		}?>
-	});
-</script>
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only, set by our own redirect.
+		if ( isset( $_GET['twb_wcr_reset'] ) ) {
+			printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html__( 'Plugin settings have been reset to defaults.', 'twb-woocommerce-reviews' ) );
+		}
+		?>
 
-<div class="wrap">
-  <div class="icon32" id="icon-options-general"><br>
-  </div>
-  <h2><?php esc_html_e('TWB Woocommerce Reviews', 'twb-woocommerce-reviews'); ?></h2>
-  <?php
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only, set by our own redirect.
-	if ( isset( $_GET['twb_wcr_reset'] ) ) {
-		printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html__( 'Plugin settings have been reset to defaults.', 'twb-woocommerce-reviews' ) );
-	}
-  ?>
-  <div class="" style="float:left; width: 70%; overflow:hidden; ">
-    <form action="options.php" method="post" id="twb_form">
-	<input style="float:right; margin-right:15px;" name="Submit" type="submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'twb-woocommerce-reviews'); ?>" />
-      <?php settings_fields('twb_wc_reviews_settings'); ?>
-      <?php do_settings_sections(__FILE__); ?>
-	  <p class="submit">
-        <input name="Submit" type="submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'twb-woocommerce-reviews'); ?>" />
-      </p>
-    </form>
+		<div id="poststuff">
+			<div id="post-body" class="metabox-holder columns-2">
 
-	<div class="wrap">
-		<div class="">
-			<p class="submit"></p> 
-			<h1><?php esc_html_e('Reset Defaults','twb-woocommerce-reviews'); ?></h1>
-			<form method="post" action="">
-				<p><strong><?php esc_html_e('Click the button below to restore the default settings.', 'twb-woocommerce-reviews'); ?></strong></p> 
-				<input type="hidden" name="action" value="twb_wcr_reset" />
-				<?php wp_nonce_field( 'twb_wcr_nonce_act', 'twb_wcr_nonce' ); ?>
-				<input name="twb_wcr_reset" class="button button-secondary" type="submit" value="<?php esc_attr_e('Reset to default settings', 'twb-woocommerce-reviews'); ?>" >
-			</form>
+				<div id="post-body-content">
+					<form action="options.php" method="post" id="twb_form">
+						<?php
+						settings_fields( 'twb_wc_reviews_settings' );
+						twb_wcr_render_sections( __FILE__ );
+						submit_button();
+						?>
+					</form>
+
+					<div class="postbox twb-wcr-reset">
+						<h2 class="twb-wcr-box-title"><?php esc_html_e( 'Reset Defaults', 'twb-woocommerce-reviews' ); ?></h2>
+						<div class="inside">
+							<form method="post" action="">
+								<p><?php esc_html_e( 'Click the button below to restore the default settings.', 'twb-woocommerce-reviews' ); ?></p>
+								<?php wp_nonce_field( 'twb_wcr_nonce_act', 'twb_wcr_nonce' ); ?>
+								<input name="twb_wcr_reset" class="button button-secondary" type="submit" value="<?php esc_attr_e( 'Reset to default settings', 'twb-woocommerce-reviews' ); ?>" />
+							</form>
+						</div>
+					</div>
+				</div>
+
+				<div id="postbox-container-1" class="postbox-container">
+
+					<div class="postbox">
+						<h2 class="twb-wcr-box-title"><?php esc_html_e( 'Shortcode', 'twb-woocommerce-reviews' ); ?></h2>
+						<div class="inside">
+							<p><?php esc_html_e( 'Add this shortcode to any page or post to show your product reviews:', 'twb-woocommerce-reviews' ); ?></p>
+							<code class="twb-wcr-code">[twb_wc_reviews]</code>
+							<p><strong><?php esc_html_e( 'Optional attributes:', 'twb-woocommerce-reviews' ); ?></strong></p>
+							<ul class="twb-wcr-attrs">
+								<li><code>product_id</code> &ndash; <?php esc_html_e( 'only show reviews from these product IDs', 'twb-woocommerce-reviews' ); ?></li>
+								<li><code>number</code> &ndash; <?php esc_html_e( 'maximum number of reviews to show', 'twb-woocommerce-reviews' ); ?></li>
+								<li><code>exclude</code> &ndash; <?php esc_html_e( 'hide these review IDs', 'twb-woocommerce-reviews' ); ?></li>
+								<li><code>exclude_product</code> &ndash; <?php esc_html_e( 'hide reviews from these product IDs', 'twb-woocommerce-reviews' ); ?></li>
+							</ul>
+							<p><?php esc_html_e( 'Example:', 'twb-woocommerce-reviews' ); ?></p>
+							<code class="twb-wcr-code">[twb_wc_reviews product_id="57,61" number="5"]</code>
+						</div>
+					</div>
+
+					<div class="postbox">
+						<div class="twb-wcr-help">
+							<span class="twb-wcr-help__title"><?php esc_html_e( 'Need a custom feature?', 'twb-woocommerce-reviews' ); ?></span>
+							<p class="twb-wcr-help__text"><?php esc_html_e( "I'm Abu Bakar, the author of TWB WooCommerce Reviews. I build custom features and can also help with:", 'twb-woocommerce-reviews' ); ?></p>
+							<ul class="twb-wcr-help__list">
+								<li><?php esc_html_e( 'WooCommerce store setup and customization', 'twb-woocommerce-reviews' ); ?></li>
+								<li><?php esc_html_e( 'WooCommerce Subscriptions and memberships', 'twb-woocommerce-reviews' ); ?></li>
+								<li><?php esc_html_e( 'Payment gateways and checkout', 'twb-woocommerce-reviews' ); ?></li>
+								<li><?php esc_html_e( 'WordPress customization', 'twb-woocommerce-reviews' ); ?></li>
+								<li><?php esc_html_e( 'GoHighLevel and CRM setup', 'twb-woocommerce-reviews' ); ?></li>
+								<li><?php esc_html_e( 'Cloudflare DNS and email deliverability setup', 'twb-woocommerce-reviews' ); ?></li>
+								<li><?php esc_html_e( 'Maintenance and malware removal', 'twb-woocommerce-reviews' ); ?></li>
+							</ul>
+							<p class="twb-wcr-help__text"><?php esc_html_e( '$40/hour · Quick replies, always within a day.', 'twb-woocommerce-reviews' ); ?></p>
+							<a class="twb-wcr-help__btn" href="<?php echo esc_url( 'https://wppatch.com/contact/?utm_source=twb_wcr_sidebar_feature' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get in Touch', 'twb-woocommerce-reviews' ); ?> &rarr;</a>
+						</div>
+					</div>
+
+					<div class="postbox">
+						<h2 class="twb-wcr-box-title"><?php esc_html_e( 'Important Links', 'twb-woocommerce-reviews' ); ?></h2>
+						<div class="inside">
+							<ul class="twb-wcr-links">
+								<li><a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/twb-woocommerce-reviews/reviews/#new-post' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Rate this plugin', 'twb-woocommerce-reviews' ); ?></a></li>
+								<li><a href="<?php echo esc_url( 'https://wordpress.org/plugins/twb-woocommerce-reviews/' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Documentation', 'twb-woocommerce-reviews' ); ?></a></li>
+								<li><a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/twb-woocommerce-reviews/' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Support forum', 'twb-woocommerce-reviews' ); ?></a></li>
+							</ul>
+							<p><?php esc_html_e( 'Enjoying the plugin?', 'twb-woocommerce-reviews' ); ?> <a href="<?php echo esc_url( 'https://buy.wppatch.com/l/twb-woocommerce-reviews?layout=profile&utm_source=twb_wcr_plugins_sidebar' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Buy me a coffee', 'twb-woocommerce-reviews' ); ?></a></p>
+						</div>
+					</div>
+
+				</div>
+			</div>
 		</div>
 	</div>
-</div>
-
-<div class="postbox" style="float:right; width: 25%; padding:10px;">
-	<p>
-		<strong>
-			<a href="https://wordpress.org/support/view/plugin-reviews/twb-woocommerce-reviews" target="_blank">Rate This Plugin</a>
-		</strong>
-	</p>
-	
-	<p>
-		<strong>
-			<a href="https://wordpress.org/plugins/twb-woocommerce-reviews/" target="_blank">Read Documentaion</a>
-		</strong>
-	</p>
-
-	<p>
-		<strong>
-			<a href="https://wordpress.org/support/plugin/twb-woocommerce-reviews/" target="_blank">Support Forum</a>
-		</strong>
-	</p>
-
-	<p>
-		<strong>
-			<a href="https://wppatch.com/contact/" target="_blank">Need Extra Help? Contact here.</a>
-		</strong>
-	</p>
-	
-    <br />
-    
-	<p>
-		<strong>Please Donate</strong>
-	</p>
-    
-	<p>Please donate to keep this plugin updated and bugs free. It takes a lot of time and hard work to keep this plugin up to date and your donations really makes a difference. Thank you.</p>
-
-    <p><a href="https://buy.wppatch.com/l/twb-woocommerce-reviews" target="_blank">Click here to Donate.</a></p>
-</div>
-
-<div class="postbox" style="float:right; width: 25%; padding:10px;">
-	<h1>Additional Services</h1>
-	<p>Besides developing custom plugins, I do provide following services.</p>
-	<ul style="list-style: disc; padding-left: 25px;">
-		<li><a href="https://wppatch.com/wmo/" target="_blank">Monthly WordPress Maintenance at $50 per site per month.</a></li>
-		<li>Wordpress and Elementor Development.</li>
-		<li>Membership and e-Learning Sites.</li>
-		<li>Ecommerce and Payment Gateways.</li>
-		<li>GoHighLevel, Zapier and CRM Management.</li>
-		<li>Hosting, DNS and Email Management.</li>
-		<li>Tech Support, Troublshooting and Bug Fix.</li>
-	</ul>
-	<h2 style="line-height:1.5;"></h2>
-	<p><a href="https://wppatch.com/" target="_blank">Click here for more details.</a></p>
-	<h4></h4>
-</div>
-</div>
-<?php
+	<?php
 }

@@ -55,6 +55,7 @@ function twb_wc_reviews_admin_scripts( $hook_suffix ) {
 	
     //enqueue iris colorpicker
 	wp_enqueue_style( 'wp-color-picker' );
+	wp_enqueue_style( 'twb_wcr_admin_css', TWB_WC_REVIEWS_URL . 'admin/css/twb_wcr_admin.css', array(), TWB_WC_REVIEWS_VERSION );
 	wp_enqueue_script( 'twb_wcr_admin_js', TWB_WC_REVIEWS_URL . 'admin/js/admin_js.js', array('jquery', 'wp-color-picker'), TWB_WC_REVIEWS_VERSION, true);
 }
 
