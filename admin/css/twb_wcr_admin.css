@@ -19,6 +19,11 @@
 	font-weight: 600;
 	line-height: 1.3;
 }
+.twb-wcr-header__desc {
+	margin: 4px 0 0;
+	color: #646970;
+	font-size: 13px;
+}
 .twb-wcr-header__version {
 	display: inline-block;
 	margin-left: 6px;

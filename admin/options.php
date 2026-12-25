@@ -430,10 +430,13 @@ function twb_wcr() {
 	<div class="wrap twb-wcr-wrap">
 
 		<div class="twb-wcr-header">
-			<h1 class="twb-wcr-header__title">
-				<?php esc_html_e( 'TWB Woocommerce Reviews', 'twb-woocommerce-reviews' ); ?>
-				<span class="twb-wcr-header__version"><?php echo esc_html( 'v' . TWB_WC_REVIEWS_VERSION ); ?></span>
-			</h1>
+			<div class="twb-wcr-header__left">
+				<h1 class="twb-wcr-header__title">
+					<?php esc_html_e( 'TWB Woocommerce Reviews', 'twb-woocommerce-reviews' ); ?>
+					<span class="twb-wcr-header__version"><?php echo esc_html( 'v' . TWB_WC_REVIEWS_VERSION ); ?></span>
+				</h1>
+				<p class="twb-wcr-header__desc"><?php esc_html_e( 'Show your WooCommerce product reviews anywhere with a shortcode, in a slider, list or masonry layout.', 'twb-woocommerce-reviews' ); ?></p>
+			</div>
 			<a href="<?php echo esc_url( 'https://wppatch.com/contact/?utm_source=twb_wcr_header_feature' ); ?>" class="button button-primary" target="_blank" rel="noopener"><?php esc_html_e( 'Request a Custom Feature', 'twb-woocommerce-reviews' ); ?></a>
 		</div>
 		<hr class="wp-header-end">
