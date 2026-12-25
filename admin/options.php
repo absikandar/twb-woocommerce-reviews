@@ -395,9 +395,12 @@ function twb_wc_reviews_sanitize( $input ) {
         $input['twb_wcr_txtcolor'] ?? '#fff'
     );
 
-    // if ( isset($input['twb_wcr_custom_css']) ) {
-    //     $output['twb_wcr_custom_css'] = sanitize_textarea_field($input['twb_wcr_custom_css']);
-    // }
+    // Legacy Custom CSS has no input any more (read-only since 1.7.6).
+    // Keep the saved value so it isn't silently deleted when settings are saved.
+    $saved = get_option( 'twb_wc_reviews_option' );
+    if ( is_array( $saved ) && ! empty( $saved['twb_wcr_custom_css'] ) ) {
+        $output['twb_wcr_custom_css'] = wp_strip_all_tags( $saved['twb_wcr_custom_css'] );
+    }
 
     return $output;
 }
